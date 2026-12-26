@@ -15,8 +15,11 @@ notes and recent changes cannot drift from the source.
 template/index.html        the page, with Jinja2 fields
 assets/css/site.css        the chart (ink + parchment, Cormorant + Inter)
 assets/js/site.js          the slow hero sea (reduced-motion aware, pauses offscreen)
-assets/img/                screenshots from the game, OG card, logo
+assets/img/                freshly captured in-engine screenshots, OG card
 assets/fonts/              Cormorant Garamond & Inter (SIL OFL; licences alongside)
+assets/logo.svg            the gold doubloon with skull-and-crossbones (hero seal, OG)
+assets/icon.svg            medium-detail coin (96-64px uses)
+assets/favicon.svg         the bold coin mark (header, footer, favicon)
 content/roadmap.json       roadmap cards — curated here, never on the app's tag
 build/generate.py          reads app repo + release metadata, writes dist/
 build/linkcheck.py         checks local links, anchors and CSS assets
@@ -64,8 +67,14 @@ asset or anchor.
 - **Roadmap:** edited in `content/roadmap.json` in this repository — a roadmap
   card is a promise, and belongs where it can be edited after a tag is frozen.
   The page states no dates.
-- **Prose, design, screenshots:** edited here. Screenshots are in-engine
-  captures from the development build and the page labels them as such.
+- **Prose, design, screenshots:** edited here. Screenshots were captured on
+  2026-12-25 from the current development build (`feat/living-caribbean` preview
+  on Sasquatch) and are labelled as development-build captures. Replace them
+  when the look moves; do not let the old captures come back.
+- **Mark:** a gold doubloon stamped with a skull and crossbones. `logo.svg` is
+  the detailed coin; `icon.svg` is the simpler header/footer mark;
+  `favicon.svg` is simplified for a 32px read; `og.png` carries the coin,
+  wordmark and line.
 
 ## Deploy
 
