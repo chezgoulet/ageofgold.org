@@ -1,0 +1,20 @@
+[
+  {
+    "phase": "Now",
+    "title": "The game is being built",
+    "body": "A working pirate life is taking shape in the open: wind and sail, ships and ports, blades and prizes, and a Caribbean that keeps moving around you.",
+    "state": "in progress"
+  },
+  {
+    "phase": "1.0",
+    "title": "A full game, playable end to end",
+    "body": "One captain's story from arrival to retirement, with every system wired together. Rough edges are allowed; a dead end is not.",
+    "state": "next"
+  },
+  {
+    "phase": "1.1",
+    "title": "The modding surface and tools",
+    "body": "Versioned schemas, load order, asset overrides, a validator and packer, a worked example mod, and the docs to make a first change and share it.",
+    "state": "planned"
+  }
+]

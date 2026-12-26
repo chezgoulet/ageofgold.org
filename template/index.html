@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age of Gold — {{ site.tagline }}</title>
+<meta name="description" content="{{ site.description }}">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06141d">
+<link rel="canonical" href="{{ site.url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Age of Gold">
+<meta property="og:title" content="Age of Gold — {{ site.tagline }}">
+<meta property="og:description" content="{{ site.description }}">
+<meta property="og:url" content="{{ site.url }}">
+<meta property="og:image" content="{{ site.url }}assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Age of Gold — {{ site.tagline }}">
+<meta name="twitter:description" content="{{ site.description }}">
+<meta name="twitter:image" content="{{ site.url }}assets/img/og.png">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Age of Gold — home">
+      <img src="assets/logo.svg" alt="" width="34" height="34">
+      <span>Age of Gold</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#game">The game</a></li>
+        <li><a href="#open">Open source</a></li>
+        <li><a href="#modding">Modding</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#log">Ship's log</a></li>
+        <li><a class="gh" href="{{ app.source_url }}">GitHub <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <canvas id="sea" aria-hidden="true"></canvas>
+    <div class="rhumbs" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="spark" aria-hidden="true">✦</span> An open-source pirate game</p>
+        <h1 id="hero-title">Age of <em>Gold</em></h1>
+        <p class="lede">A familiar pirate game experience in a living, <span class="nowrap">open-source</span> Caribbean.</p>
+        <p class="sub">A labor of love and a community project. Sail a ship that answers the wind, walk towns that keep their own hours, take a prize or pull a blade — then change the world itself. Modding is a <span class="nowrap">first-class</span> citizen.</p>
+        <div class="actions">
+          <a class="btn" href="{{ app.source_url }}">Explore the source <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn ghost" href="#open">Contribute</a>
+        </div>
+        <p class="status"><span class="dot" aria-hidden="true"></span> {% if release %}Latest release · {{ release.tag }}{% else %}In development · the source is open{% endif %}</p>
+      </div>
+      <figure class="hero-plate">
+        <div class="plate-frame">
+          <img src="assets/img/sail.webp" width="1400" height="875" alt="Open water under a pale Caribbean sky, the horizon ahead, from the game in development.">
+          <div class="plate-seal" aria-hidden="true">In-engine<br>build</div>
+        </div>
+        <figcaption><span>In-engine · development build</span><span>The Spanish Main</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section game" id="game" aria-labelledby="game-title">
+    <div class="wrap">
+      <div class="game-head">
+        <div>
+          <p class="kicker">A living Caribbean</p>
+          <h2 class="big" id="game-title">A world, not a menu.</h2>
+        </div>
+        <div>
+          <p class="lede">Wind on the sails. A town that carries on without you. A prize on the horizon with your name on it — or someone else's.</p>
+          <p class="aside">Age of Gold is an open-world pirate simulation that runs in the browser. A career in the Spanish Main: ships, ports, swordplay, trade, politics and the quiet choices that make a reputation.</p>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="cap wide">
+          <div class="frame"><img src="assets/img/battle.webp" width="1300" height="812" alt="A ship engages another near a palm-lined shore, with the game's gold engagement notice on screen." loading="lazy"></div>
+          <figcaption>
+            <p class="num">01 · The sea</p>
+            <h3>Take a ship.</h3>
+            <p>Read the wind, choose your shot, close the distance. Broadside, boarding, and blades on the deck — then decide what to do with the prize.</p>
+          </figcaption>
+        </figure>
+        <figure class="cap third">
+          <div class="frame"><img src="assets/img/port.webp" width="1300" height="812" alt="A captain stands in a paved square in a French Caribbean port, white buildings and a flag around him." loading="lazy"></div>
+          <figcaption>
+            <p class="num">02 · The ports</p>
+            <h3>Step ashore.</h3>
+            <p>Harbours, taverns, markets and the governor's house. Every town is a place you walk, not a screen you open.</p>
+          </figcaption>
+        </figure>
+        <figure class="cap third">
+          <div class="frame"><img src="assets/img/market.webp" width="1300" height="812" alt="The Tortuga market ledger, listing Caribbean goods with prices and buy and sell controls." loading="lazy"></div>
+          <figcaption>
+            <p class="num">03 · The trade</p>
+            <h3>Read the market.</h3>
+            <p>Caribbean goods, scarce cargo and shifting prices. Buy low, sell far, and keep one eye on who is at war this month.</p>
+          </figcaption>
+        </figure>
+        <figure class="cap wide">
+          <div class="frame"><img src="assets/img/governor.webp" width="1300" height="812" alt="A dark interface at the Governor's House, with mission cards and a conversation pane." loading="lazy"></div>
+          <figcaption>
+            <p class="num">04 · The name</p>
+            <h3>Make a name.</h3>
+            <p>Letters of marque, governors' favours and whispered rumours. A reputation opens doors — or closes them.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="game-note">
+        <p>Four empires manoeuvre while you make your own way. Ports change hands; ships carry settlers, troops and news across the map; a quiet night in a hostile town can matter as much as a broadside at noon.</p>
+        <p>Shown above: in-engine captures from the development build.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper open" id="open" aria-labelledby="open-title">
+    <div class="wrap">
+      <div class="paper-grid">
+        <div>
+          <p class="kicker">Open source · community project</p>
+          <h2 class="big" id="open-title">A labor of love, with the door open.</h2>
+          <p class="lede">Age of Gold is an open-source community project before it is anything else.</p>
+          <p class="body">The source is public, the roadmap is public, and the work happens in the open. This is a large, strange world to build, and one small crew cannot carry all of it alone. <strong>We would love contributors.</strong></p>
+          <p class="body">If you have ever wanted to help make a pirate game — or just love the sea, the history, the ships, the songs or the systems — start with the <a class="inline-link" href="{{ app.readme_url }}">README</a>, open an <a class="inline-link" href="{{ app.issues_url }}">issue</a>, or send a pull request. Tell us what you want to help with.</p>
+          <p class="body">The <a class="inline-link" href="{{ app.source_url }}">public repository</a> is the whole workshop: code, data, art that is generated rather than shipped, and the running conversation about what comes next.</p>
+          <p style="margin-top:24px"><a class="btn dark" href="{{ app.issues_url }}">Contribute on GitHub <span class="arrow" aria-hidden="true">↗</span></a></p>
+        </div>
+        <aside class="hands" aria-label="Ways to contribute">
+          <p class="kicker">Hands wanted</p>
+          <h3>Every kind of hand.</h3>
+          <p>No single skill is the entry ticket. A pirate world needs more than one kind of shipwright.</p>
+          <ul>
+            <li>Code &amp; engine work</li>
+            <li>Art &amp; motion</li>
+            <li>World &amp; historical research</li>
+            <li>Sound, music &amp; shanties</li>
+            <li>Interface &amp; accessibility</li>
+            <li>Writing &amp; playtesting</li>
+          </ul>
+          <a class="btn" href="{{ app.source_url }}">Browse the source <span class="arrow" aria-hidden="true">↗</span></a>
+          <p class="fine">The project is open source; the repository is public today. The best first step is reading the README, then opening an issue to say what caught your eye.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section mods" id="modding" aria-labelledby="mods-title">
+    <div class="wrap">
+      <div class="mods-grid">
+        <div>
+          <p class="kicker">Built to be modded</p>
+          <h2 class="big" id="mods-title">Modding is a <span class="nowrap">first-class</span> citizen.</h2>
+          <p class="lede">Not a closed world with a mod API bolted on at the end.</p>
+          <p class="body">Ports, ships, goods, factions, characters, quests and events live in plain data files with stable IDs, and the game reads them at runtime. The Caribbean is yours to rewrite.</p>
+          <p class="body">The full modding surface arrives in <strong>1.1</strong>: versioned schemas, load order, asset overrides, a validator and packer, a worked example mod, and docs that take you from a first copy-and-paste edit to something you can share. The data model is already public — <a class="inline-link" href="{{ app.modding_doc_url }}">read the modding notes</a> and the <a class="inline-link" href="#roadmap">roadmap</a>.</p>
+          <div class="mod-links">
+            <a class="btn ghost" href="{{ app.modding_doc_url }}">Read the modding notes <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn ghost" href="#roadmap">See the road ahead</a>
+          </div>
+        </div>
+        <div class="manifest" aria-label="Modding milestones">
+          <div class="manifest-head"><span class="label">The modder's ledger</span><span class="ver">Today → 1.1</span></div>
+          <ol>
+            <li><span class="idx">01</span><span class="what">Plain data, stable IDs, readable at runtime</span><span class="when today">today</span></li>
+            <li><span class="idx">02</span><span class="what">Versioned data schemas</span><span class="when">1.1</span></li>
+            <li><span class="idx">03</span><span class="what">Load order &amp; asset overrides</span><span class="when">1.1</span></li>
+            <li><span class="idx">04</span><span class="what">Validator &amp; packer</span><span class="when">1.1</span></li>
+            <li><span class="idx">05</span><span class="what">A worked example mod</span><span class="when">1.1</span></li>
+            <li><span class="idx">06</span><span class="what">Saves that survive adding and removing mods</span><span class="when">1.1</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper roadmap" id="roadmap" aria-labelledby="roadmap-title">
+    <div class="wrap">
+      <div class="roadmap-head">
+        <div>
+          <p class="kicker">The road ahead</p>
+          <h2 class="big" id="roadmap-title">Built in the open, one horizon at a time.</h2>
+        </div>
+        <p>No dates. Each stage ships when it holds — and changes here when the work changes.</p>
+      </div>
+      <div class="road-grid">
+        {% for item in roadmap %}
+        <article class="road-card{% if loop.first %} current{% endif %}">
+          <div class="phase"><b>{{ item.phase }}</b><span class="state">{{ item.state }}</span></div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.body }}</p>
+        </article>
+        {% endfor %}
+      </div>
+
+      <div class="log" id="log">
+        <div class="log-copy">
+          <p class="kicker">Ship's log</p>
+          {% if release %}
+          <h2>What's new in the Caribbean.</h2>
+          <p>The latest public release, pulled from the repository's own release notes. This page is generated from the source, so the log cannot drift from the build.</p>
+          <p><a href="{{ release.url }}">Read the release on GitHub <span aria-hidden="true">↗</span></a></p>
+          {% else %}
+          <h2>No public release yet.</h2>
+          <p>The first build is still in the shipyard. The source is open today; release notes and changes will appear here when the first tag is cut.</p>
+          <p><a href="{{ app.releases_url }}">Watch the repository for the first release <span aria-hidden="true">↗</span></a></p>
+          {% endif %}
+        </div>
+        {% if release %}
+        <div class="log-panel">
+          <div class="log-meta"><b>{{ release.name }}</b><span>{{ release.published }} · {{ release.tag }}</span></div>
+          <div class="release-notes">{% for para in release.notes %}<p>{{ para }}</p>{% endfor %}</div>
+          <p class="log-empty">This release is cut from the public source. The page rebuilds when a new release lands.</p>
+        </div>
+        {% elif recent_changes %}
+        <div class="log-panel">
+          <div class="log-meta"><b>Recent changes in the repository</b><span>{{ app.ref_label }}</span></div>
+          <ol class="log-list">
+            {% for c in recent_changes %}
+            <li><a href="{{ c.url }}">{{ c.subject }}</a><span class="meta">{{ c.short }} · {{ c.date }}</span></li>
+            {% endfor %}
+          </ol>
+        </div>
+        {% else %}
+        <div class="log-panel">
+          <div class="log-meta"><b>The logbook opens with the first release</b><span>{{ app.ref_label }}</span></div>
+          <p class="log-empty">Release notes will appear here, generated from the repository when a release is cut. Until then, the source is the log.</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="#top" aria-label="Age of Gold — back to top">
+          <img src="assets/logo.svg" alt="" width="34" height="34">
+          <span>Age of Gold</span>
+        </a>
+        <p class="tagline">A familiar pirate game experience in a living, open-source Caribbean.</p>
+        <p>An independent, open-source community project and a labor of love. Built with Babylon.js. Not affiliated with any rights holder.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#game">The game</a>
+        <a href="{{ app.source_url }}">GitHub</a>
+        <a href="#open">Open source</a>
+        <a href="{{ app.readme_url }}">README</a>
+        <a href="#modding">Modding</a>
+        <a href="{{ app.issues_url }}">Issues</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="{{ app.releases_url }}">Releases</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>Generated from the public repository{% if release %} at {{ release.tag }}{% else %} at {{ app.source_label }}{% endif %} · {{ generated }}. Facts come from the source; the page is rebuilt when the source moves.</span>
+      <a href="#top">Back to the top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

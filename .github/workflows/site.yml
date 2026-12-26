@@ -1,0 +1,119 @@
+name: site
+
+# The page is generated from the public Golden Age repository. It rebuilds when
+# a release is announced, on a daily catch-up (the backstop if no dispatch is
+# sent), on a manual run, and when this site's own template or prose changes.
+#
+# Until the app cuts its first release, the build describes the main branch and
+# says plainly that no public release exists yet. Once a release does exist, the
+# latest non-draft release becomes the source of the release section.
+
+on:
+  repository_dispatch:
+    types: [age-of-gold-release]
+  schedule:
+    - cron: "23 8 * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "App tag to build from (blank: latest release, or main if none)"
+        required: false
+        type: string
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Resolve the app ref
+        id: ref
+        env:
+          DISPATCH_TAG: ${{ github.event.client_payload.tag }}
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${DISPATCH_TAG:-${INPUT_TAG:-}}"
+          if [ -z "$TAG" ]; then
+            TAG="$(gh api 'repos/chezgoulet/golden-age/releases?per_page=20' \
+              --jq '[.[] | select(.draft == false) | .tag_name][0] // empty')"
+          fi
+          if [ -n "$TAG" ]; then
+            REF="$TAG"
+          else
+            REF="main"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "ref=$REF" >> "$GITHUB_OUTPUT"
+          echo "building from ref=$REF (release tag: ${TAG:-none})"
+
+      - name: Check out the app repository at that ref
+        uses: actions/checkout@v4
+        with:
+          repository: chezgoulet/golden-age
+          ref: ${{ steps.ref.outputs.ref }}
+          path: app
+          fetch-depth: 20
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install generator dependencies
+        run: pip install -r build/requirements.txt
+
+      - name: Fetch release metadata when a release is present
+        if: steps.ref.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.ref.outputs.tag }}
+        run: |
+          gh release view "$TAG" --repo chezgoulet/golden-age \
+            --json tagName,publishedAt,name,url,body > /tmp/release.json
+
+      - name: Generate the site
+        env:
+          REF: ${{ steps.ref.outputs.ref }}
+          TAG: ${{ steps.ref.outputs.tag }}
+        run: |
+          set -euo pipefail
+          ARGS=(--app-repo app --ref "$REF" --out dist --site-dir .)
+          if [ -n "$TAG" ]; then ARGS+=(--release-json /tmp/release.json); fi
+          python3 build/generate.py "${ARGS[@]}"
+
+      - name: Link check
+        run: python3 build/linkcheck.py dist
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
