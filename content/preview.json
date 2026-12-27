@@ -2,5 +2,5 @@
   "label": "Preview build",
   "tag": "v1.0.0-rc.3",
   "url": "https://play.ageofgold.org/",
-  "note": "Playable in the browser now. This is a preview of the game in development, not the 1.0 release: expect rough edges and unfinished corners."
+  "note": "A playable preview build runs in the browser today. Expect rough edges and unfinished areas during development."
 }

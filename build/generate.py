@@ -202,7 +202,7 @@ def main() -> int:
     site = {
         "url": SITE_URL,
         "tagline": "A familiar pirate game experience in a living, open-source Caribbean.",
-        "description": "Age of Gold is an open-source community project and a labor of love: a familiar pirate game experience in a living, open-source Caribbean. Modding is a first-class citizen.",
+        "description": "Age of Gold is an open-source community project set in a familiar pirate world. The Caribbean changes as you play, and the game world is stored in editable files.",
     }
 
     env = Environment(
