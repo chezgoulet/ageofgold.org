@@ -19,8 +19,9 @@ assets/img/                fresh in-engine captures (coast, dock, sea, street, t
 assets/fonts/              Cormorant Garamond & Inter (SIL OFL; licences alongside)
 assets/img/coin-seal.png   the Blender-rendered carved doubloon (hero seal)
 assets/img/og.png          1200x630 social card built with the rendered coin
-assets/icon.svg            the simplified vector coin for UI sizes
-assets/favicon.svg         the bold vector coin mark (header, footer, favicon)
+assets/img/coin-icon.png   cropped rendered doubloon for the header/footer mark
+assets/img/favicon.png     small-scale cropped doubloon favicon
+assets/apple-touch-icon.png  180px touch icon on ink
 content/roadmap.json       roadmap cards — curated here, never on the app's tag
 content/preview.json       the public preview build card (tag, play URL, caveat)
 CNAME                      ageofgold.org for GitHub Pages
@@ -83,9 +84,11 @@ asset or anchor.
 - **Mark:** a carved skull-and-crossbones gold doubloon, modelled and rendered
   in Blender through the Blender MCP as `assets/img/coin-seal.png` (2048 px
   source; 512 px here). The scene and renders live with the art lane on
-  Sasquatch. The small vector coin marks `favicon.svg` and `icon.svg` stay for
-  header/favicon sizes where the render's lettering and grain turn to noise.
-  `og.png` is the 1200x630 social card with the rendered coin and wordmark.
+  Sasquatch. The old vector coin marks are retired; every icon family member now
+  derives from the render. `coin-icon.png` is the 80% crop for the 36px
+  header/footer mark, `favicon.png` is a tighter skull crop for browser tabs,
+  and `apple-touch-icon.png` puts the mark on ink for touch screens. `og.png` is the 1200x630 social card with the
+  rendered coin and wordmark.
 
 ## Deploy
 
