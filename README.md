@@ -15,7 +15,7 @@ notes and recent changes cannot drift from the source.
 template/index.html        the page, with Jinja2 fields
 assets/css/site.css        the chart (ink + parchment, Cormorant + Inter)
 assets/js/site.js          the slow hero sea (reduced-motion aware, pauses offscreen)
-assets/img/                freshly captured in-engine screenshots, OG card
+assets/img/                fresh in-engine captures (coast, dock, sea, street, town), OG card
 assets/fonts/              Cormorant Garamond & Inter (SIL OFL; licences alongside)
 assets/img/coin-seal.png   the Blender-rendered carved doubloon (hero seal)
 assets/img/og.png          1200x630 social card built with the rendered coin
@@ -76,8 +76,10 @@ asset or anchor.
   The page states no dates.
 - **Prose, design, screenshots:** edited here. The page copy was edited by a
   Muse Ember 1.1 copy pass on 2026-12-27 to remove formulaic antitheses and
-  tighten the voice. Screenshots must be refreshed from the current preview
-  build; keep them labelled as development-build captures.
+  tighten the voice. The gallery captures were refreshed on 2026-12-27 from
+  the rc.3 build (`v1.0.0-rc.3`) using the HUD-free survey camera, resized to
+  1600×900 WebP, and are labelled as development-build captures. Replace them
+  when the look moves; do not let the old captures come back.
 - **Mark:** a carved skull-and-crossbones gold doubloon, modelled and rendered
   in Blender through the Blender MCP as `assets/img/coin-seal.png` (2048 px
   source; 512 px here). The scene and renders live with the art lane on
