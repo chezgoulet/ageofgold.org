@@ -263,6 +263,15 @@ h2.big { font-size: clamp(2.65rem, 5.7vw, 4.9rem); max-width: 13ch; color: var(-
   .btn { width: 100%; }
 }
 
+/* ---------- trailer ---------- */
+.trailer { background: var(--ink); border-top: 1px solid var(--line); }
+.trailer-head { max-width: 760px; margin-bottom: clamp(24px, 4vw, 36px); }
+.trailer-head .kicker { color: var(--gold); font: 600 0.66rem/1 var(--body); letter-spacing: 0.19em; text-transform: uppercase; margin: 0 0 16px; }
+.trailer-head h2 { font-size: clamp(2.5rem, 4.8vw, 3.9rem); margin-bottom: 14px; }
+.trailer-head .lede { color: var(--muted); font-size: 0.98rem; line-height: 1.7; }
+.trailer-frame { margin: 0; padding: 8px; border: 1px solid var(--line); background: #030b10; }
+.trailer-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+.trailer-frame figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 12px 6px 4px; color: var(--muted-2); font: 500 0.62rem/1.5 var(--body); letter-spacing: 0.13em; text-transform: uppercase; }
 /* ---------- the game ---------- */
 .game { background: linear-gradient(180deg, #07161f 0%, #071920 48%, #06141d 100%); border-top: 1px solid rgba(230, 180, 94, 0.14); }
 .game-head { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px 64px; align-items: end; margin-bottom: clamp(36px, 5vw, 62px); }
