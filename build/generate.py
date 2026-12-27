@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate ageofgold.org from the public Golden Age repository at a ref.
+"""Generate ageofgold.org from the public Age of Gold repository at a ref.
 
 The page's facts come from the app repository at the ref (or a release tag) and
 from the release metadata; the prose and layout live here in the site. Nothing
@@ -9,7 +9,7 @@ and the site's prose are curated in this repository, and the generator fails
 loudly on an unwired field, a missing source, or a broken local link.
 
 Usage:
-    build/generate.py --app-repo ../golden-age-ref --ref main --out dist \
+    build/generate.py --app-repo ../age-of-gold-ref --ref main --out dist \
         [--release-json release.json] [--site-dir .]
 """
 
@@ -29,7 +29,7 @@ try:
 except ImportError:  # pragma: no cover
     sys.exit("build/generate.py needs Jinja2: pip install -r build/requirements.txt")
 
-APP_REPO = "chezgoulet/golden-age"
+APP_REPO = "chezgoulet/age-of-gold"
 SITE_URL = "https://ageofgold.org/"
 APP_BASE = f"https://github.com/{APP_REPO}"
 
@@ -91,6 +91,24 @@ def release_from_json(path: Path | None, ref: str) -> dict | None:
     }
 
 
+
+def load_preview(site_dir: Path) -> dict:
+    """The public playable preview card. Curated here, never inferred from a tag."""
+    path = site_dir / "content" / "preview.json"
+    try:
+        raw = json.loads(path.read_text())
+    except Exception as exc:
+        raise Fail(f"preview {path} could not be read: {exc}") from exc
+    out = {}
+    for field in ("label", "tag", "url", "note"):
+        value = str(raw.get(field, "")).strip()
+        if not value:
+            raise Fail(f"preview {path} has no {field}")
+        out[field] = value
+    if not out["url"].startswith("https://"):
+        raise Fail(f"preview {path} url must be https")
+    return out
+
 def recent_changes(app_repo: Path, ref: str, limit: int = 5, max_age_days: int = 30) -> list[dict]:
     """Recent commits worth showing before a release; stale history is not a log."""
     out = git(
@@ -127,7 +145,7 @@ def recent_changes(app_repo: Path, ref: str, limit: int = 5, max_age_days: int =
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--app-repo", required=True, help="checkout of chezgoulet/golden-age")
+    parser.add_argument("--app-repo", required=True, help="checkout of chezgoulet/age-of-gold")
     parser.add_argument("--ref", default="main", help="tag, branch or sha to describe")
     parser.add_argument("--out", required=True, help="output directory (dist)")
     parser.add_argument("--site-dir", default=str(Path(__file__).resolve().parent.parent))
@@ -178,6 +196,7 @@ def main() -> int:
                 raise Fail(f"roadmap[{i}].{field} is missing")
 
     release = release_from_json(Path(args.release_json) if args.release_json else None, ref)
+    preview = load_preview(site_dir)
     recent = recent_changes(app_repo, ref)
 
     site = {
@@ -198,6 +217,7 @@ def main() -> int:
             site=site,
             app=app,
             release=release,
+            preview=preview,
             recent_changes=recent,
             roadmap=roadmap,
             generated=datetime.now(timezone.utc).strftime("%Y-%m-%d"),
@@ -210,7 +230,7 @@ def main() -> int:
     out.mkdir(parents=True)
     (out / "index.html").write_text(html)
     shutil.copytree(site_dir / "assets", out / "assets")
-    for static in ("robots.txt",):
+    for static in ("robots.txt", "CNAME"):
         source = site_dir / static
         if source.exists():
             shutil.copy2(source, out / static)
@@ -227,6 +247,7 @@ def main() -> int:
                 "site": site,
                 "app": app,
                 "release": release,
+                "preview": preview,
                 "recent_changes": recent,
                 "roadmap": roadmap,
                 "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),

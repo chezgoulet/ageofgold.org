@@ -3,7 +3,7 @@
 The public project site for Age of Gold — *a familiar pirate game experience in a living, open-source Caribbean*.
 
 The page is **generated**, not hand-written. Its facts come from the public
-[`chezgoulet/golden-age`](https://github.com/chezgoulet/golden-age) repository
+[`chezgoulet/age-of-gold`](https://github.com/chezgoulet/age-of-gold) repository
 at a ref — the latest public release when one exists, otherwise `main` — and
 from that release's GitHub metadata. The prose, design and roadmap cards live
 here. Nothing about the app is copied by hand, so the version, links, release
@@ -21,6 +21,8 @@ assets/logo.svg            the realistic struck gold doubloon (hero seal, OG)
 assets/icon.svg            the simplified struck-coin mark for UI sizes
 assets/favicon.svg         the bold coin mark (header, footer, favicon)
 content/roadmap.json       roadmap cards — curated here, never on the app's tag
+content/preview.json       the public preview build card (tag, play URL, caveat)
+CNAME                      ageofgold.org for GitHub Pages
 build/generate.py          reads app repo + release metadata, writes dist/
 build/linkcheck.py         checks local links, anchors and CSS assets
 build/requirements.txt     Jinja2
@@ -34,8 +36,8 @@ dist/                      generated; never committed
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r build/requirements.txt
-git clone --depth 1 https://github.com/chezgoulet/golden-age /tmp/golden-age
-python3 build/generate.py --app-repo /tmp/golden-age --ref main --out dist
+git clone --depth 1 https://github.com/chezgoulet/age-of-gold /tmp/age-of-gold
+python3 build/generate.py --app-repo /tmp/age-of-gold --ref main --out dist
 python3 build/linkcheck.py dist
 python3 -m http.server 8000 --directory dist
 ```
@@ -43,9 +45,9 @@ python3 -m http.server 8000 --directory dist
 With a release present, pass its metadata too:
 
 ```sh
-gh release view v1.0.0 --repo chezgoulet/golden-age \
+gh release view v1.0.0 --repo chezgoulet/age-of-gold \
   --json tagName,publishedAt,name,url,body > /tmp/release.json
-python3 build/generate.py --app-repo /tmp/golden-age --ref v1.0.0 \
+python3 build/generate.py --app-repo /tmp/age-of-gold --ref v1.0.0 \
   --release-json /tmp/release.json --out dist
 ```
 
@@ -56,6 +58,10 @@ asset or anchor.
 
 ## How it updates
 
+- **Preview build:** `content/preview.json` names the playable preview and its tag; the
+  page links it from the hero, nav, log and footer, clearly labelled as a preview,
+  not the 1.0 release. The build itself is published from `chezgoulet/age-of-gold`
+  by its Pages workflow to `https://play.ageofgold.org/`.
 - **New release:** when the app cut a release, the site's `site` workflow
   rebuilds from its tag and pulls its release notes. The app release workflow
   can trigger it immediately with a `repository_dispatch` of type
@@ -80,10 +86,13 @@ asset or anchor.
 ## Deploy
 
 The workflow builds `dist/` and deploys it as a GitHub Pages artifact. The
-repository must have **Settings → Pages → Build and deployment → Source: GitHub
-Actions**. Until `ageofgold.org` DNS points at GitHub Pages, the project URL
-`https://chezgoulet.github.io/ageofgold.org/` serves the same build; add the
-`CNAME` file and the Porkbun DNS records at cutover.
+repository has **Settings → Pages → Build and deployment → Source: GitHub
+Actions**. DNS is managed in the House Linode account: apex A/AAAA records to the
+four GitHub Pages addresses and `www` CNAME to `chezgoulet.github.io`; the Pages
+custom domain is `ageofgold.org`. Until the registry nameserver change finishes
+propagating, the project URL `https://chezgoulet.github.io/ageofgold.org/` serves
+the same build. The playable preview uses `play` CNAME to `chezgoulet.github.io`
+on the `chezgoulet/age-of-gold` Pages site.
 
 ## Copy rules
 
@@ -100,5 +109,5 @@ Actions**. Until `ageofgold.org` DNS points at GitHub Pages, the project URL
 
 The app's `main` branch does not currently carry a `LICENSE` file. The site
 calls the project open source (the repository is public); before promoting it
-widely, add the decided MIT licence to `chezgoulet/golden-age`, and consider
+widely, add the decided MIT licence to `chezgoulet/age-of-gold`, and consider
 surfacing the licence here once the generator can read it.

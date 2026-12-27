@@ -1,6 +1,6 @@
 name: site
 
-# The page is generated from the public Golden Age repository. It rebuilds when
+# The page is generated from the public Age of Gold repository. It rebuilds when
 # a release is announced, on a daily catch-up (the backstop if no dispatch is
 # sent), on a manual run, and when this site's own template or prose changes.
 #
@@ -48,7 +48,7 @@ jobs:
           set -euo pipefail
           TAG="${DISPATCH_TAG:-${INPUT_TAG:-}}"
           if [ -z "$TAG" ]; then
-            TAG="$(gh api 'repos/chezgoulet/golden-age/releases?per_page=20' \
+            TAG="$(gh api 'repos/chezgoulet/age-of-gold/releases?per_page=20' \
               --jq '[.[] | select(.draft == false) | .tag_name][0] // empty')"
           fi
           if [ -n "$TAG" ]; then
@@ -63,7 +63,7 @@ jobs:
       - name: Check out the app repository at that ref
         uses: actions/checkout@v4
         with:
-          repository: chezgoulet/golden-age
+          repository: chezgoulet/age-of-gold
           ref: ${{ steps.ref.outputs.ref }}
           path: app
           fetch-depth: 20
@@ -83,7 +83,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.ref.outputs.tag }}
         run: |
-          gh release view "$TAG" --repo chezgoulet/golden-age \
+          gh release view "$TAG" --repo chezgoulet/age-of-gold \
             --json tagName,publishedAt,name,url,body > /tmp/release.json
 
       - name: Generate the site
