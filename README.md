@@ -24,7 +24,8 @@ assets/img/coin-icon.png   cropped rendered doubloon for the header/footer mark
 assets/img/favicon.png     small-scale cropped doubloon favicon
 assets/apple-touch-icon.png  180px touch icon on ink
 content/roadmap.json       roadmap cards — curated here, never on the app's tag
-content/preview.json       the public preview build card (tag, play URL, caveat)
+content/preview.json       the public preview card's label, URL, caveat and fallback tag
+build/latest_tag.py        picks the latest v* tag, including draft release candidates
 CNAME                      ageofgold.org for GitHub Pages
 build/generate.py          reads app repo + release metadata, writes dist/
 build/linkcheck.py         checks local links, anchors and CSS assets
@@ -61,18 +62,16 @@ asset or anchor.
 
 ## How it updates
 
-- **Preview build:** `content/preview.json` names the playable preview and its tag; the
-  page links it from the hero, nav, log and footer, clearly labelled as a preview,
-  not the 1.0 release. The build itself is published from `chezgoulet/age-of-gold`
-  by its Pages workflow to `https://play.ageofgold.org/`.
-- **New release:** when the app cut a release, the site's `site` workflow
-  rebuilds from its tag and pulls its release notes. The app release workflow
-  can trigger it immediately with a `repository_dispatch` of type
-  `age-of-gold-release` and `client_payload.tag`; the daily schedule is the
-  backstop.
-- **No release yet:** the build runs from `main`, says *no public release yet*
-  and shows the most recent commits as the live ship's log. The first release
-  tag automatically moves the page into its release state.
+- **Preview build:** `play.ageofgold.org` is redeployed from `chezgoulet/age-of-gold`
+  `main` on every push by that repository's Pages workflow. The site's preview card
+  takes its tag from the app tag the build follows (`--preview-tag`); the tag in
+  `content/preview.json` is only the fallback for a bare local `main` build.
+- **New release candidate or release:** the site follows the latest app `v*` tag,
+  including release candidates whose GitHub release is still a draft. The app's
+  package workflow dispatches `age-of-gold-release` (`client_payload.tag`) as soon
+  as the draft packages are uploaded, and the `Notify the public site` workflow
+  dispatches it again when a draft is published; the daily schedule is the backstop.
+  Published releases add their notes; a draft tag shows the preview card and ship's log.
 - **Roadmap:** edited in `content/roadmap.json` in this repository — a roadmap
   card is a promise, and belongs where it can be edited after a tag is frozen.
   The page states no dates.

@@ -1,12 +1,13 @@
 name: site
 
-# The page is generated from the public Age of Gold repository. It rebuilds when
-# a release is announced, on a daily catch-up (the backstop if no dispatch is
-# sent), on a manual run, and when this site's own template or prose changes.
+# The page is generated from the public Age of Gold repository. It rebuilds
+# when the app dispatches a release candidate or a published release, on a
+# daily catch-up (the backstop if no dispatch is sent), on a manual run, and
+# when this site's own template or prose changes.
 #
-# Until the app cuts its first release, the build describes the main branch and
-# says plainly that no public release exists yet. Once a release does exist, the
-# latest non-draft release becomes the source of the release section.
+# The build follows the latest app tag, including release candidates whose
+# GitHub release is still a draft. A published release adds its notes; a draft
+# tag builds the preview card and the ship's log.
 
 on:
   repository_dispatch:
@@ -48,8 +49,9 @@ jobs:
           set -euo pipefail
           TAG="${DISPATCH_TAG:-${INPUT_TAG:-}}"
           if [ -z "$TAG" ]; then
-            TAG="$(gh api 'repos/chezgoulet/age-of-gold/releases?per_page=20' \
-              --jq '[.[] | select(.draft == false) | .tag_name][0] // empty')"
+            # Latest version tag, candidates included: all rc.* releases are
+            # drafts until a person publishes one, but their tags are public.
+            TAG="$(python3 build/latest_tag.py https://github.com/chezgoulet/age-of-gold.git)"
           fi
           if [ -n "$TAG" ]; then
             REF="$TAG"
@@ -77,14 +79,20 @@ jobs:
       - name: Install generator dependencies
         run: pip install -r build/requirements.txt
 
-      - name: Fetch release metadata when a release is present
+      - name: Fetch published release metadata when there is one
         if: steps.ref.outputs.tag != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.ref.outputs.tag }}
         run: |
-          gh release view "$TAG" --repo chezgoulet/age-of-gold \
-            --json tagName,publishedAt,name,url,body > /tmp/release.json
+          set -euo pipefail
+          if gh release view "$TAG" --repo chezgoulet/age-of-gold \
+              --json tagName,publishedAt,name,url,body > /tmp/release.json 2>/tmp/release.err; then
+            echo "published release metadata for $TAG"
+          else
+            rm -f /tmp/release.json
+            echo "no published release metadata for $TAG (draft/prerelease); building preview + ship's log"
+          fi
 
       - name: Generate the site
         env:
@@ -93,7 +101,8 @@ jobs:
         run: |
           set -euo pipefail
           ARGS=(--app-repo app --ref "$REF" --out dist --site-dir .)
-          if [ -n "$TAG" ]; then ARGS+=(--release-json /tmp/release.json); fi
+          if [ -n "$TAG" ]; then ARGS+=(--preview-tag "$TAG"); fi
+          if [ -s /tmp/release.json ]; then ARGS+=(--release-json /tmp/release.json); fi
           python3 build/generate.py "${ARGS[@]}"
 
       - name: Link check

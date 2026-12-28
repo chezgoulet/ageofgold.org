@@ -93,7 +93,11 @@ def release_from_json(path: Path | None, ref: str) -> dict | None:
 
 
 def load_preview(site_dir: Path) -> dict:
-    """The public playable preview card. Curated here, never inferred from a tag."""
+    """The public playable preview card's label, URL and caveat.
+
+    The tag is curated as a fallback and overridden from the app ref by the
+    build (`--preview-tag`) when the site follows a release tag.
+    """
     path = site_dir / "content" / "preview.json"
     try:
         raw = json.loads(path.read_text())
@@ -150,6 +154,8 @@ def main() -> int:
     parser.add_argument("--out", required=True, help="output directory (dist)")
     parser.add_argument("--site-dir", default=str(Path(__file__).resolve().parent.parent))
     parser.add_argument("--release-json", default=None, help="GitHub release JSON for the tag")
+    parser.add_argument("--preview-tag", default=None,
+                        help="tag for the playable preview card (default: content/preview.json)")
     args = parser.parse_args()
 
     app_repo = Path(args.app_repo)
@@ -197,6 +203,8 @@ def main() -> int:
 
     release = release_from_json(Path(args.release_json) if args.release_json else None, ref)
     preview = load_preview(site_dir)
+    if args.preview_tag:
+        preview["tag"] = args.preview_tag.strip()
     recent = recent_changes(app_repo, ref)
 
     site = {
