@@ -1,6 +1,6 @@
 {
   "label": "Preview build",
-  "tag": "v1.0.0-rc.6",
+  "tag": "v1.0.0-rc.7",
   "url": "https://play.ageofgold.org/",
   "note": "A playable preview build runs in the browser today. Expect rough edges and unfinished areas during development."
 }
