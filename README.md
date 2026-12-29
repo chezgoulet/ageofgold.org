@@ -67,7 +67,12 @@ asset or anchor.
   takes its tag from the app tag the build follows (`--preview-tag`); the tag in
   `content/preview.json` is only the fallback for a bare local `main` build.
 - **New release candidate or release:** the site follows the latest app `v*` tag,
-  including release candidates whose GitHub release is still a draft. The app's
+  including drafts. To hold the preview on a known-good candidate during a rollback,
+  set the repository variable `PREVIEW_TAG` to that tag (`gh variable set PREVIEW_TAG
+  --body v1.0.0-rc.9`); the workflow prefers it over the latest tag, and a schedule
+  run cannot jump back to the bad one. Delete or update the variable when the next
+  good candidate is ready. A manual dispatch/input still takes precedence for a one-off build.
+  The app's
   package workflow dispatches `age-of-gold-release` (`client_payload.tag`) as soon
   as the draft packages are uploaded, and the `Notify the public site` workflow
   dispatches it again when a draft is published; the daily schedule is the backstop.
