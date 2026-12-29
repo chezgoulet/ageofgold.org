@@ -7,7 +7,9 @@ name: site
 #
 # The build follows the latest app tag, including release candidates whose
 # GitHub release is still a draft. A published release adds its notes; a draft
-# tag builds the preview card and the ship's log.
+# tag builds the preview card and the ship's log. A repository variable
+# `PREVIEW_TAG` pins the build to a specific tag (used to keep the preview on
+# the last good candidate during a rollback); clear it to follow latest again.
 
 on:
   repository_dispatch:
@@ -44,10 +46,11 @@ jobs:
         env:
           DISPATCH_TAG: ${{ github.event.client_payload.tag }}
           INPUT_TAG: ${{ github.event.inputs.tag }}
+          PREVIEW_TAG: ${{ vars.PREVIEW_TAG }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          TAG="${DISPATCH_TAG:-${INPUT_TAG:-}}"
+          TAG="${DISPATCH_TAG:-${INPUT_TAG:-${PREVIEW_TAG:-}}}"
           if [ -z "$TAG" ]; then
             # Latest version tag, candidates included: all rc.* releases are
             # drafts until a person publishes one, but their tags are public.
