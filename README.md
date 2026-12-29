@@ -17,7 +17,7 @@ assets/css/site.css        the chart (ink + parchment, Cormorant + Inter)
 assets/js/site.js          the slow hero sea (reduced-motion aware, pauses offscreen)
 assets/img/                fresh in-engine captures (coast, dock, sea, street, town), coin icons, OG card, trailer poster
 assets/video/              the 60-second trailer, 720p web copy (21 MB)
-assets/fonts/              Cormorant Garamond & Inter (SIL OFL; licences alongside)
+assets/fonts/              IM Fell Great Primer SC (title), Cormorant Garamond & Inter; SIL OFL licences alongside
 assets/img/coin-seal.png   the Blender-rendered carved doubloon (hero seal)
 assets/img/og.png          1200x630 social card built with the rendered coin
 assets/img/coin-icon.png   cropped rendered doubloon for the header/footer mark
