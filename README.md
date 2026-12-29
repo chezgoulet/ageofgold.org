@@ -16,7 +16,7 @@ template/index.html        the page, with Jinja2 fields
 assets/css/site.css        the chart (ink + parchment, Cormorant + Inter)
 assets/js/site.js          the slow hero sea (reduced-motion aware, pauses offscreen)
 assets/img/                fresh in-engine captures (coast, dock, sea, street, town), coin icons, OG card, trailer poster
-assets/video/              the 60-second trailer, 720p web copy (22 MB)
+assets/video/              the 60-second trailer, 720p web copy (21 MB)
 assets/fonts/              Cormorant Garamond & Inter (SIL OFL; licences alongside)
 assets/img/coin-seal.png   the Blender-rendered carved doubloon (hero seal)
 assets/img/og.png          1200x630 social card built with the rendered coin
@@ -81,9 +81,10 @@ asset or anchor.
   the rc.3 build (`v1.0.0-rc.3`) using the HUD-free survey camera, resized to
   1600×900 WebP, and are labelled as development-build captures. Replace them
   when the look moves; do not let the old captures come back.
-- **Trailer:** the 60-second trailer cut from rc.3 plays in the `#trailer` section from
-  `assets/video/age-of-gold-trailer-720p.mp4` with `trailer-poster.webp`. Recut it from
-  the build at every big release; keep the web copy small and the 1080p master out of git.
+- **Trailer:** the second-cut 60-second trailer, filmed from rc.9 (`5ba0ca8`), plays in
+  the `#trailer` section from `assets/video/age-of-gold-trailer-720p.mp4` with the new
+  `trailer-poster.webp`. Recut it from the build at every big release; keep the web copy
+  small and the 1080p master out of git.
 - **Mark:** a carved skull-and-crossbones gold doubloon, modelled and rendered
   in Blender through the Blender MCP as `assets/img/coin-seal.png` (2048 px
   source; 512 px here). The scene and renders live with the art lane on
